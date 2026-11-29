@@ -1,0 +1,6 @@
+pandas
+pdfplumber
+openpyxl
+pyyaml
+pytest
+streamlit

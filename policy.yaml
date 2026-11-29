@@ -1,0 +1,27 @@
+# Review policy. Change here, rerun, and every output updates.
+period_start: "2026-10-01"
+period_end_exclusive: "2026-11-01"
+prior_period_start: "2026-09-01"
+cutoff: "2026-11-11T18:00:00-07:00"
+days_in_year: 365
+
+expected_row_counts:        # from START_HERE.pdf, EXTRACT COMPLETENESS
+  contract_register.csv: 32
+  netsuite_gl_detail.csv: 340
+  netsuite_opening_balances.csv: 120
+  netsuite_revenue_plan_detail.csv: 362
+  product_account_mapping.csv: 32
+  salesforce_accounts.csv: 30
+  stripe_credit_note_lines.csv: 2
+  stripe_credit_notes.csv: 2
+  stripe_invoice_lines.csv: 124
+  stripe_invoices.csv: 124
+  usage_batch_controls.csv: 61
+expected_unique_usage_records: 1924
+
+# Controller decisions (judgment calls). Edit to rerun scenarios.
+approved_concessions:       # customer name -> USD (MSG-2026-109)
+  "Zephyr Grove, Inc.": 100.00
+unapproved_requests:        # request only, no authority (MSG-2026-132)
+  "Willow Passage, Inc.": 250.00
+verified_workspace_owners: {}   # product_account_id -> Salesforce AccountId once Product Operations verifies
